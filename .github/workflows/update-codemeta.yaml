@@ -16,3 +16,7 @@ jobs:
   update-codemeta:
     uses: ggsegverse/.github/.github/workflows/update-codemeta.yaml@main
     secrets: inherit
+    with:
+      # The DESCRIPTION floor names an unreleased ggseg.formats, so dependency
+      # resolution needs the r-universe. Clear before CRAN submission.
+      extra-repositories: https://ggsegverse.r-universe.dev
