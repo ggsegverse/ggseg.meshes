@@ -58,3 +58,15 @@ describe("available_cerebellar_surfaces()", {
     expect_identical(available_cerebellar_surfaces(), "suit_flat")
   })
 })
+
+describe("the cerebellar surface vocabulary", {
+  it("maps every surface it advertises to a mesh", {
+    # get_cerebellar_flatmap()'s switch() has no default arm, so a surface
+    # added to the vocabulary without one returns NULL and fails downstream
+    # as a subscript error. Every other test here calls the getter with its
+    # default, which stays the first surface, so none of them would notice.
+    for (surface in available_cerebellar_surfaces()) {
+      expect_named(get_cerebellar_flatmap(surface), c("vertices", "faces"))
+    }
+  })
+})
