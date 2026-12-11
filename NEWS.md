@@ -1,7 +1,7 @@
 # ggseg.meshes 0.0.1.9004
 
 - Spelling is now checked. The package had no `inst/WORDLIST`, and
-  goodpractice's spelling check returns `NA` when that file is absent, so
+  the goodpractice spelling check returns `NA` when that file is absent, so
   nothing was being checked at all. `Language: en-GB` is declared, the list
   holds the 26 domain terms, and `tests/spelling.R` fails the check rather
   than only reporting.
