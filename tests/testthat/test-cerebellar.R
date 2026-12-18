@@ -60,6 +60,18 @@ describe("available_cerebellar_surfaces()", {
 })
 
 describe("the cerebellar surface vocabulary", {
+  it("is what the shipped meshes record about themselves", {
+    # The tripwire below checks the vocabulary reaches a mesh. It did not
+    # check the reverse, so the flatmap shipped recording "suit-flatmap"
+    # while the vocabulary said "suit_flat".
+    for (surface in available_cerebellar_surfaces()) {
+      recorded <- ggseg.formats::get_mesh_space(
+        get_cerebellar_flatmap(surface)
+      )$surface
+      expect_identical(recorded, surface)
+    }
+  })
+
   it("maps every surface it advertises to a mesh", {
     # get_cerebellar_flatmap()'s switch() has no default arm, so a surface
     # added to the vocabulary without one returns NULL and fails downstream

@@ -1,3 +1,9 @@
+# ggseg.meshes 0.0.1.9005
+
+- The cerebellar flatmap records `surface = "suit_flat"`, matching
+  `available_cerebellar_surfaces()`. It shipped recording `"suit-flatmap"`,
+  so checking a mesh against this package's own vocabulary failed.
+
 # ggseg.meshes 0.0.1.9004
 
 - Spelling is now checked. The package had no `inst/WORDLIST`, and
