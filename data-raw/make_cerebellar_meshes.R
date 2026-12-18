@@ -23,7 +23,7 @@ cerebellar_mesh_suit_flat <- ggseg.extra::read_surface_mesh(
     hemi = "midline",
     anatomical = FALSE,
     units = "mm",
-    surface = "suit-flatmap",
+    surface = "suit_flat",
     source = paste("SUIT", basename(flatmap_path))
   ),
   face_index_base = 0L
