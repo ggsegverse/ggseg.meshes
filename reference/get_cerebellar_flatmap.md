@@ -62,7 +62,7 @@ str(mesh, max.level = 2)
 #>   ..$ anatomical    : logi FALSE
 #>   ..$ to_mni305     : NULL
 #>   ..$ units         : chr "mm"
-#>   ..$ surface       : chr "suit-flatmap"
+#>   ..$ surface       : chr "suit_flat"
 #>   ..$ source        : chr "SUIT tpl-SUIT_flat.surf.gii"
 #>   ..- attr(*, "class")= chr "mesh_space"
 head(mesh$faces)

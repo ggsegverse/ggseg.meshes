@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.meshes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,6 +40,10 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.meshes/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.1.9005" id="ggsegmeshes-0019005">ggseg.meshes 0.0.1.9005<a class="anchor" aria-label="anchor" href="#ggsegmeshes-0019005"></a></h2>
+<ul><li>The cerebellar flatmap records <code>surface = "suit_flat"</code>, matching <code><a href="../reference/available_cerebellar_surfaces.html">available_cerebellar_surfaces()</a></code>. It shipped recording <code>"suit-flatmap"</code>, so checking a mesh against this package’s own vocabulary failed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.1.9004" id="ggsegmeshes-0019004">ggseg.meshes 0.0.1.9004<a class="anchor" aria-label="anchor" href="#ggsegmeshes-0019004"></a></h2>
 <ul><li>Spelling is now checked. The package had no <code>inst/WORDLIST</code>, and the goodpractice spelling check returns <code>NA</code> when that file is absent, so nothing was being checked at all. <code>Language: en-GB</code> is declared, the list holds the 26 domain terms, and <code>tests/spelling.R</code> fails the check rather than only reporting.</li>
