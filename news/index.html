@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.meshes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9005</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,52 +41,36 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.1.9005" id="ggsegmeshes-0019005">ggseg.meshes 0.0.1.9005<a class="anchor" aria-label="anchor" href="#ggsegmeshes-0019005"></a></h2>
-<ul><li>The cerebellar flatmap records <code>surface = "suit_flat"</code>, matching <code><a href="../reference/available_cerebellar_surfaces.html">available_cerebellar_surfaces()</a></code>. It shipped recording <code>"suit-flatmap"</code>, so checking a mesh against this package’s own vocabulary failed.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.1.9004" id="ggsegmeshes-0019004">ggseg.meshes 0.0.1.9004<a class="anchor" aria-label="anchor" href="#ggsegmeshes-0019004"></a></h2>
-<ul><li>Spelling is now checked. The package had no <code>inst/WORDLIST</code>, and the goodpractice spelling check returns <code>NA</code> when that file is absent, so nothing was being checked at all. <code>Language: en-GB</code> is declared, the list holds the 26 domain terms, and <code>tests/spelling.R</code> fails the check rather than only reporting.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ggsegmeshes-development-version">ggseg.meshes (development version)<a class="anchor" aria-label="anchor" href="#ggsegmeshes-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.0.1.9006" id="ggsegmeshes-0019006">ggseg.meshes 0.0.1.9006<a class="anchor" aria-label="anchor" href="#ggsegmeshes-0019006"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>Cortical coordinates are FreeSurfer’s native axes: <code>x</code> left-right, <code>y</code> anterior-posterior, <code>z</code> superior-inferior. They were stored rotated 90 degrees, and <code>ggseg3d</code> rotated them back, so the pair was a round trip to identity for the only consumer there was. Code reading these meshes directly and relying on the rotated convention needs its axes swapped: old <code>x</code> is now <code>y</code>, old <code>y</code> is now <code>-x</code>. Faces are unchanged, so atlas vertex indices still address the same vertices.</li>
+<h3 id="breaking-changes-0-0-1-9006">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-0-1-9006"></a></h3>
+<ul><li>Cortical coordinates are now FreeSurfer’s native axes: <code>x</code> left-right, <code>y</code> anterior-posterior, <code>z</code> superior-inferior. Code reading these meshes directly must swap axes: old <code>x</code> is now <code>y</code>, old <code>y</code> is now <code>-x</code>. Faces are unchanged, so atlas vertex indices still address the same vertices.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li><p>Every mesh carries a <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/mesh_space.html" class="external-link">ggseg.formats::mesh_space()</a></code> recording its vertex space, hemisphere, whether the coordinates are anatomical and the mapping to MNI305, so a consumer places a point from what the mesh says rather than from which package it came from. <code>pial</code>, <code>white</code>, <code>smoothwm</code>, <code>orig</code> and <code>midthickness</code> map to MNI305 by the identity; <code>semi-inflated</code> and <code>sphere</code> record no mapping, every vertex having been moved.</p></li>
-<li><p>Surfaces are read through <code>ggseg.extra::read_surface_mesh()</code>, so the ecosystem decides in one place how to read a surface and what its faces count from. <code>save_sysdata()</code> now refuses a mesh that records no frame, or an anatomical one with no mapping.</p></li>
-<li><p>Vignette figures and the package logo are written as 8-bit palette PNGs, and the logo is additionally resized to its display size, cutting the source tarball from 5.3 MB to under 2.5 MB and back below the CRAN 5 MB limit. The figures are unchanged in size and content.</p></li>
-<li><p>Documented that the cortical face table matches the ggseg.formats inflated mesh in connectivity but not in index base: it is 1-based, that one 0-based.</p></li>
-<li><p>Corrected <code><a href="../reference/get_cerebellar_flatmap.html">get_cerebellar_flatmap()</a></code>’s documentation: the flatmap is the first 28,935 vertices of the 30,013-vertex SUIT 3D pial surface, not a vertex-for-vertex match, and its <code>z</code> is exactly zero.</p></li>
-<li><p><code>face_index_base</code> is now verified against the stored faces instead of being stamped on as a literal; an inconsistent mesh errors rather than shipping a wrong attribute.</p></li>
-<li><p>The <code>data-raw/</code> scripts now share <code>data-raw/save_sysdata.R</code>, so re-running either one can no longer drop the other’s meshes from <code>R/sysdata.rda</code>.</p></li>
-<li><p>Recorded the remaining <code>data-raw/</code> dependencies in <code>Config/Needs/data-raw</code>.</p></li>
-<li><p>Dropped <code>ggseg.formats</code> from <code>Suggests</code>; it was referenced only in prose.</p></li>
-<li><p>Moved <code>freesurfer</code>, <code>freesurferformats</code> and <code>gifti</code> from <code>Suggests</code> to <code>Config/Needs/data-raw</code>, and recorded <code>magick</code> there too. All four are used only by the mesh- and figure-building scripts in <code>data-raw/</code>, which is not part of the built package, so checking or installing <code>ggseg.meshes</code> no longer asks for them.</p></li>
-<li><p>Documentation is regenerated with roxygen2 8.1.0, matching the rest of the ggsegverse packages.</p></li>
+<h3 id="new-features-0-0-1-9006">New features<a class="anchor" aria-label="anchor" href="#new-features-0-0-1-9006"></a></h3>
+<ul><li>Every mesh carries a <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/mesh_space.html" class="external-link">ggseg.formats::mesh_space()</a></code> recording its vertex space, hemisphere, whether coordinates are anatomical, and the mapping to MNI305. <code>pial</code>, <code>white</code>, <code>smoothwm</code>, <code>orig</code> and <code>midthickness</code> map by the identity; <code>semi-inflated</code> and <code>sphere</code> record no mapping.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>The <code>mesh_space</code> tests now require <code>ggseg.formats (&gt;= 0.0.4.9032)</code> to skip on, instead of erroring against a release that has no <code>get_mesh_space()</code>.</li>
-<li>Dropped the <code><a href="https://ggsegverse.github.io/ggseg.formats/reference/mesh_space.html" class="external-link">ggseg.formats::mesh_space()</a></code> cross-reference anchor from <code><a href="../reference/get_cortical_mesh.html">get_cortical_mesh()</a></code>; it was a missing link until that version is released.</li>
-<li>Removed the unreachable <code><a href="https://rdrr.io/r/base/switch.html" class="external-link">switch()</a></code> fallbacks in <code><a href="../reference/get_cortical_mesh.html">get_cortical_mesh()</a></code> and <code><a href="../reference/get_cerebellar_flatmap.html">get_cerebellar_flatmap()</a></code>; <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code> has already rejected the input.</li>
+<h3 id="bug-fixes-0-0-1-9006">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-1-9006"></a></h3>
+<ul><li><p>The cerebellar flatmap records <code>surface = "suit_flat"</code>, matching <code><a href="../reference/available_cerebellar_surfaces.html">available_cerebellar_surfaces()</a></code>.</p></li>
+<li><p><code><a href="../reference/get_cerebellar_flatmap.html">get_cerebellar_flatmap()</a></code> is documented correctly: the flatmap is the first 28,935 vertices of the 30,013-vertex SUIT pial surface, not a vertex-for-vertex match, and its <code>z</code> is zero.</p></li>
+<li><p>The cortical face table is documented as 1-based, where the ggseg.formats inflated mesh is 0-based. Connectivity matches; the index base does not.</p></li>
+<li><p><code>face_index_base</code> is verified against the stored faces rather than stamped on, so a mesh cannot ship an attribute that disagrees with its own data.</p></li>
+<li><p>Installing or checking the package no longer asks for <code>freesurfer</code>, <code>freesurferformats</code>, <code>gifti</code> or <code>magick</code>. They are used only by the <code>data-raw/</code> scripts, which are not part of the built package.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.1" id="ggsegmeshes-001">ggseg.meshes 0.0.1<a class="anchor" aria-label="anchor" href="#ggsegmeshes-001"></a></h2><p class="text-muted">CRAN release: 2026-04-09</p>
 <div class="section level3">
 <h3 id="new-features-0-0-1">New features<a class="anchor" aria-label="anchor" href="#new-features-0-0-1"></a></h3>
-<ul><li>Cortical fsaverage5 surfaces: pial, white, midthickness, semi-inflated, sphere, smoothwm, orig</li>
-<li>SUIT cerebellar flatmap surface</li>
+<ul><li>Cortical fsaverage5 surfaces: pial, white, midthickness, semi-inflated, sphere, smoothwm, orig.</li>
+<li>SUIT cerebellar flatmap surface.</li>
 <li>
-<code><a href="../reference/get_cortical_mesh.html">get_cortical_mesh()</a></code> for accessing cortical surfaces by hemisphere and type</li>
+<code><a href="../reference/get_cortical_mesh.html">get_cortical_mesh()</a></code> accesses cortical surfaces by hemisphere and type.</li>
 <li>
-<code><a href="../reference/get_cerebellar_flatmap.html">get_cerebellar_flatmap()</a></code> for the SUIT flatmap mesh</li>
+<code><a href="../reference/get_cerebellar_flatmap.html">get_cerebellar_flatmap()</a></code> returns the SUIT flatmap mesh.</li>
 <li>
-<code><a href="../reference/available_cortical_surfaces.html">available_cortical_surfaces()</a></code> and <code><a href="../reference/available_cerebellar_surfaces.html">available_cerebellar_surfaces()</a></code> for discovery</li>
+<code><a href="../reference/available_cortical_surfaces.html">available_cortical_surfaces()</a></code> and <code><a href="../reference/available_cerebellar_surfaces.html">available_cerebellar_surfaces()</a></code> for discovery.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
