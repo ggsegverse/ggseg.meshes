@@ -14,6 +14,7 @@ jobs:
   code-quality:
     uses: ggsegverse/.github/.github/workflows/code-quality.yaml@main
     with:
+      max-tarball-mb: 5
       # ggseg.formats is in Suggests from 0.0.1.9002 (the meshes carry a
       # mesh_space() of its class), and it is not on CRAN, so resolution
       # fails against CRAN alone.
